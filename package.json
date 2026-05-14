@@ -1,0 +1,19 @@
+{
+  "name": "campuscycle",
+  "version": "1.0.0",
+  "description": "Campus second-hand marketplace with a Node.js backend and PostgreSQL database.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "marketplace",
+    "backend",
+    "database"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

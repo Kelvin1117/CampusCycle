@@ -1,0 +1,40 @@
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  avatar TEXT NOT NULL,
+  rating NUMERIC NOT NULL DEFAULT 5,
+  joined TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  price NUMERIC NOT NULL,
+  cat TEXT NOT NULL,
+  cond TEXT NOT NULL,
+  description TEXT NOT NULL,
+  img TEXT NOT NULL,
+  seller_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  posted_date TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id TEXT PRIMARY KEY,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  from_user TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  to_user TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  text TEXT NOT NULL,
+  sent_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id TEXT PRIMARY KEY,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  buyer_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  seller_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'Reserved',
+  created_at TEXT NOT NULL,
+  UNIQUE(product_id, buyer_id, status)
+);

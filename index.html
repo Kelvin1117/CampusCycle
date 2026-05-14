@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusCycle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toastEl" class="toast"></div>
+
+<div id="loginPage" style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#134E35,#1B6B4A,#2D9D6B);padding:20px">
+<div class="lc">
+<div class="lh"><div style="font-size:48px;margin-bottom:8px">&#9851;&#65039;</div><h1 class="lt">CampusCycle</h1><p style="color:var(--mut);font-size:14px">Campus Second-Hand Marketplace</p></div>
+<div class="tb"><span style="font-size:20px">&#128274;</span><span>Only <strong>.edu</strong> email addresses can register.<br>All users are verified students.</span></div>
+<label class="fl" style="margin-top:0">School Email</label>
+<input id="emailInput" type="text" inputmode="email" placeholder="you@university.edu" class="inp" onkeydown="if(event.key==='Enter')doLogin()">
+<p id="loginErr" class="er"></p>
+<button class="btn bp bf" style="margin-top:20px" onclick="doLogin()">Sign In with School Email</button>
+<p style="text-align:center;margin-top:20px;font-size:12px;color:var(--mut)">Demo: alice@sfsu.edu, bob@sfsu.edu, carol@sfsu.edu<br>New .edu emails are registered automatically.</p>
+</div></div>
+
+<div id="appShell" style="display:none">
+<nav class="nav"><div class="ni">
+<div class="nb" onclick="showPage('home')"><span style="font-size:26px">&#9851;&#65039;</span><span class="bt">CampusCycle</span></div>
+<div class="nl">
+<button class="nvb act" id="nav-home" onclick="showPage('home')"><span>&#127968;</span><span class="nvl">Browse</span></button>
+<button class="nvb" id="nav-post" onclick="newPost()"><span>&#10133;</span><span class="nvl">Sell</span></button>
+<button class="nvb" id="nav-chat" onclick="showPage('chat')"><span>&#128172;</span><span class="nvl">Messages</span></button>
+<button class="nvb" id="nav-profile" onclick="showPage('profile')"><span>&#128100;</span><span class="nvl">Profile</span></button>
+<div class="nd"></div>
+<button class="nvb" onclick="doLogout()" style="font-size:13px">Logout</button>
+</div></div></nav>
+<main class="mc">
+
+<div id="homePage" class="appPage">
+<div class="hero"><h2 class="ht">Buy &amp; Sell Within Your Campus</h2><p class="hs">Every seller is a verified student. Safe, local, and sustainable.</p></div>
+<div class="fb"><div class="sb"><span class="si">&#128269;</span><input id="searchInput" type="text" placeholder="Search items..." class="inp sinp" oninput="renderHome()"></div>
+<select id="sortSel" class="inp" style="appearance:auto;width:auto" onchange="sortVal=this.value;renderHome()"><option value="newest">Newest First</option><option value="price_low">Price: Low-High</option><option value="price_high">Price: High-Low</option><option value="popular">Most Viewed</option></select></div>
+<div id="catTabs" class="ct"></div><p id="resultCount" class="rc"></p><div id="productGrid" class="pg"></div>
+<div id="emptyState" class="es"><div class="ei">&#128237;</div><p>No items found.</p></div>
+</div>
+
+<div id="detailPage" class="appPage">
+<button class="bk" onclick="showPage('home')">&larr; Back to listings</button>
+<div class="dc"><div class="dimg" id="detailImg"></div><div class="db2">
+<div class="dtop"><div><h1 class="dti" id="detailTitle"></h1><span class="dpr" id="detailPrice"></span></div><div class="dbg" id="detailBadges"></div></div>
+<div class="ddesc"><h3 class="ddl">Description</h3><p class="ddt" id="detailDesc"></p></div>
+<div class="dm2" id="detailMeta"></div><div class="sc" id="detailSeller"></div><div class="da" id="detailActions"></div>
+</div></div></div>
+
+<div id="postPage" class="appPage">
+<h2 class="ph" id="postHeading">Post an Item for Sale</h2>
+<div class="fc">
+<label class="fl" style="margin-top:0">Item Icon or Photo</label><div id="iconPicker" class="ip"></div>
+<input id="postImageFile" type="file" accept="image/*" class="inp" style="margin-top:10px" onchange="handleImageUpload(event)">
+<div id="imagePreview" class="imgprev"></div>
+<label class="fl">Title *</label><input id="postTitle" class="inp" placeholder="e.g. Calculus Textbook"><p id="errTitle" class="er"></p>
+<div class="fr"><div class="fco"><label class="fl">Price ($) *</label><input id="postPrice" type="text" inputmode="decimal" class="inp" placeholder="0"><p id="errPrice" class="er"></p></div>
+<div class="fco"><label class="fl">Category</label><select id="postCat" class="inp" style="appearance:auto"></select></div></div>
+<label class="fl">Condition</label><div id="condPicker" class="cop"></div>
+<label class="fl">Description *</label><textarea id="postDesc" class="inp" rows="4" placeholder="Describe condition, accessories..." style="resize:vertical"></textarea><p id="errDesc" class="er"></p>
+<div class="fa"><button class="btn bs" onclick="editP=null;showPage('home')">Cancel</button><button id="postSubmitBtn" class="btn bp" style="flex:2" onclick="submitPost()">Post Item</button></div>
+</div></div>
+
+<div id="chatPage" class="appPage"><h2 class="ph">Messages</h2><div id="chatList" class="cl"></div>
+<div id="chatEmpty" class="es"><div class="ei">&#128172;</div><p>No conversations yet.</p></div></div>
+
+<div id="crPage" class="appPage" style="max-width:600px;margin:0 auto;padding-top:24px;display:none;flex-direction:column;height:calc(100vh - 120px)"><div class="crh" id="crHeader"></div><div class="crp2" id="crProduct"></div><div class="crms" id="crMessages"></div>
+<div class="crib"><input id="crInput" class="inp" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn bp" onclick="sendMessage()">Send</button></div></div>
+
+<div id="profilePage" class="appPage"><div class="prh" id="profileHeader"></div><h3 class="stit" id="myListTitle"></h3><div id="myListings" class="ml2"></div>
+<div id="profileEmpty" class="es"><div class="ei">&#128237;</div><p>You have not posted any items yet.</p></div></div>
+
+</main></div>
+
+<script src="app.js"></script>
+</body>
+</html>
